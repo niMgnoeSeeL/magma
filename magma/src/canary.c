@@ -17,6 +17,11 @@ extern "C" {
 static pstored_data_t data_ptr = NULL;
 static int magma_faulty = 0;
 
+void magma_reset(void)
+{
+    magma_faulty = 0;
+}
+
 static void magma_protect(int write)
 {
     if (write == 0) {

@@ -1,0 +1,18 @@
+<module> (python_example.py:45);simulate_load (python_example.py:35);choice (random.py:378) 3
+<module> (python_example.py:45);simulate_load (python_example.py:41);matrix_multiplication (python_example.py:24);<listcomp> (python_example.py:24);<listcomp> (python_example.py:24) 1
+<module> (python_example.py:45);simulate_load (python_example.py:39);sort_random_list (python_example.py:18);<listcomp> (python_example.py:18);randint (random.py:370);randrange (random.py:352);_randbelow_with_getrandbits (random.py:244) 1
+<module> (python_example.py:45);simulate_load (python_example.py:41);matrix_multiplication (python_example.py:30) 16
+<module> (python_example.py:45);simulate_load (python_example.py:39);sort_random_list (python_example.py:18);<listcomp> (python_example.py:18) 2
+<module> (python_example.py:45);simulate_load (python_example.py:41);matrix_multiplication (python_example.py:24) 1
+<module> (python_example.py:45);simulate_load (python_example.py:37);compute_fibonacci (python_example.py:15);compute_fibonacci (python_example.py:15);compute_fibonacci (python_example.py:15);compute_fibonacci (python_example.py:15);compute_fibonacci (python_example.py:15);compute_fibonacci (python_example.py:15) 2
+<module> (python_example.py:45);simulate_load (python_example.py:39);sort_random_list (python_example.py:18);<listcomp> (python_example.py:18);randint (random.py:370);randrange (random.py:352);_randbelow_with_getrandbits (random.py:242) 1
+<module> (python_example.py:45);simulate_load (python_example.py:37);compute_fibonacci (python_example.py:15);compute_fibonacci (python_example.py:15);compute_fibonacci (python_example.py:15);compute_fibonacci (python_example.py:15);compute_fibonacci (python_example.py:15);compute_fibonacci (python_example.py:15);compute_fibonacci (python_example.py:15) 1
+<module> (python_example.py:45);simulate_load (python_example.py:42) 9
+<module> (python_example.py:45);simulate_load (python_example.py:35) 1
+<module> (python_example.py:45);simulate_load (python_example.py:39);sort_random_list (python_example.py:19) 1
+<module> (python_example.py:45);simulate_load (python_example.py:39);sort_random_list (python_example.py:18);<listcomp> (python_example.py:18);randint (random.py:370);randrange (random.py:303) 2
+<module> (python_example.py:45);simulate_load (python_example.py:39);sort_random_list (python_example.py:18);<listcomp> (python_example.py:18);randint (random.py:370);randrange (random.py:314) 1
+<module> (python_example.py:45);simulate_load (python_example.py:39);sort_random_list (python_example.py:18);<listcomp> (python_example.py:18);randint (random.py:370) 1
+<module> (python_example.py:45);simulate_load (python_example.py:39) 3
+<module> (python_example.py:45);simulate_load (python_example.py:39);sort_random_list (python_example.py:18);<listcomp> (python_example.py:18);randint (random.py:370);randrange (random.py:352) 3
+<module> (python_example.py:45);simulate_load (python_example.py:35);choice (random.py:378);_randbelow_with_getrandbits (random.py:245) 1

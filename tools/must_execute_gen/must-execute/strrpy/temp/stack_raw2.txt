@@ -1,0 +1,33 @@
+<module> (python_example2.py:44);func_a (python_example2.py:36);func_f (python_example2.py:16);func_g (python_example2.py:11) 20
+<module> (python_example2.py:41) 11
+<module> (python_example2.py:40) 1
+<module> (python_example2.py:41);choice (random.py:378);_randbelow_with_getrandbits (random.py:247) 2
+<module> (python_example2.py:44) 2
+<module> (python_example2.py:44);func_a (python_example2.py:36);func_f (python_example2.py:16) 25
+<module> (python_example2.py:44);func_a (python_example2.py:34);func_b (python_example2.py:31);func_f (python_example2.py:15) 71
+<module> (python_example2.py:41);choice (random.py:378);_randbelow_with_getrandbits (random.py:242) 1
+<module> (python_example2.py:41);choice (random.py:378);_randbelow_with_getrandbits (random.py:244) 5
+<module> (python_example2.py:44);func_a (python_example2.py:34);func_b (python_example2.py:28);func_c (python_example2.py:25) 92
+<module> (python_example2.py:44);func_a (python_example2.py:34);func_b (python_example2.py:31) 52
+<module> (python_example2.py:44);func_a (python_example2.py:36);func_f (python_example2.py:18);func_h (python_example2.py:8) 21
+<module> (python_example2.py:45) 192
+<module> (python_example2.py:44);func_a (python_example2.py:34);func_b (python_example2.py:29);func_c2 (python_example2.py:21) 70
+<module> (python_example2.py:44);func_a (python_example2.py:37) 111
+<module> (python_example2.py:44);func_a (python_example2.py:34);func_b (python_example2.py:28) 90
+<module> (python_example2.py:41);choice (random.py:378);_randbelow_with_getrandbits (random.py:246) 2
+<module> (python_example2.py:44);func_a (python_example2.py:36);func_f (python_example2.py:18) 23
+<module> (python_example2.py:44);func_a (python_example2.py:34);func_b (python_example2.py:31);func_f (python_example2.py:16);func_g (python_example2.py:11) 62
+<module> (python_example2.py:41);choice (random.py:378);_randbelow_with_getrandbits (random.py:245) 3
+<module> (python_example2.py:44);func_a (python_example2.py:34);func_b (python_example2.py:31);func_f (python_example2.py:16) 57
+<module> (python_example2.py:44);func_a (python_example2.py:34) 115
+<module> (python_example2.py:41);choice (random.py:378) 8
+<module> (python_example2.py:44);func_a (python_example2.py:36);func_f (python_example2.py:14) 85
+<module> (python_example2.py:42);choice (random.py:378) 2
+<module> (python_example2.py:44);func_a (python_example2.py:37);func_k (python_example2.py:5) 117
+<module> (python_example2.py:44);func_a (python_example2.py:34);func_b (python_example2.py:31);func_f (python_example2.py:14) 76
+<module> (python_example2.py:44);func_a (python_example2.py:36) 62
+<module> (python_example2.py:44);func_a (python_example2.py:35) 117
+<module> (python_example2.py:44);func_a (python_example2.py:34);func_b (python_example2.py:30) 99
+<module> (python_example2.py:44);func_a (python_example2.py:34);func_b (python_example2.py:29) 106
+<module> (python_example2.py:44);func_a (python_example2.py:36);func_f (python_example2.py:15) 50
+<module> (python_example2.py:44);func_a (python_example2.py:34);func_b (python_example2.py:28);func_c (python_example2.py:24) 83

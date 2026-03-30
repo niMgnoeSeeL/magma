@@ -1,0 +1,54 @@
+FROM ubuntu:22.04
+LABEL maintainer="must-execute generation for Magma targets"
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Core build tools and dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    build-essential git cmake curl wget \
+    libedit-dev zlib1g-dev libzstd-dev libcurl4-openssl-dev \
+    file binutils-dev \
+    libtool autoconf automake pkg-config \
+    liblzma-dev \
+    tcl \
+ && rm -rf /var/lib/apt/lists/*
+
+# Install LLVM 14
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      gnupg lsb-release software-properties-common \
+  && wget https://apt.llvm.org/llvm.sh \
+  && chmod +x llvm.sh \
+  && ./llvm.sh 14 \
+  && update-alternatives --install /usr/bin/clang clang /usr/bin/clang-14 140 \
+  && update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-14 140 \
+  && update-alternatives --install /usr/bin/opt opt /usr/bin/opt-14 140 \
+  && update-alternatives --install /usr/bin/llvm-link llvm-link /usr/bin/llvm-link-14 140 \
+  && update-alternatives --install /usr/bin/llvm-dis llvm-dis /usr/bin/llvm-dis-14 140 \
+  && update-alternatives --install /usr/bin/llvm-ar llvm-ar /usr/bin/llvm-ar-14 140 \
+  && update-alternatives --install /usr/bin/llvm-nm llvm-nm /usr/bin/llvm-nm-14 140 \
+  && update-alternatives --install /usr/bin/llvm-as llvm-as /usr/bin/llvm-as-14 140 \
+  && update-alternatives --install /usr/bin/llvm-config llvm-config /usr/bin/llvm-config-14 140 \
+  && rm -f ./llvm.sh \
+  && apt-get purge -y --auto-remove gnupg lsb-release software-properties-common \
+  && rm -rf /var/lib/apt/lists/*
+
+# Python 3 + analysis packages
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 python3-pip \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN pip3 install --no-cache-dir wllvm networkx pydot pympler graphviz numpy
+ENV LLVM_COMPILER=clang
+
+# Copy must-execute analysis tool
+COPY tools/must_execute_gen/must-execute /must-execute
+
+# Copy gen_ll_dot script
+COPY tools/must_execute_gen/gen_ll_dot_magma.sh /gen_ll_dot_magma.sh
+RUN chmod +x /gen_ll_dot_magma.sh
+
+# Copy Magma target fetch/build scripts (needed for building with wllvm)
+COPY targets /magma/targets
+
+WORKDIR /magma

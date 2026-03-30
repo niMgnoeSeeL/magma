@@ -1,0 +1,22 @@
+func_a (python_example2.py:36);func_f (python_example2.py:16);func_g (python_example2.py:11) 20
+func_a (python_example2.py:36);func_f (python_example2.py:16) 25
+func_a (python_example2.py:34);func_b (python_example2.py:31);func_f (python_example2.py:15) 71
+func_a (python_example2.py:34);func_b (python_example2.py:28);func_c (python_example2.py:25) 92
+func_a (python_example2.py:34);func_b (python_example2.py:31) 52
+func_a (python_example2.py:36);func_f (python_example2.py:18);func_h (python_example2.py:8) 21
+func_a (python_example2.py:34);func_b (python_example2.py:29);func_c2 (python_example2.py:21) 70
+func_a (python_example2.py:37) 111
+func_a (python_example2.py:34);func_b (python_example2.py:28) 90
+func_a (python_example2.py:36);func_f (python_example2.py:18) 23
+func_a (python_example2.py:34);func_b (python_example2.py:31);func_f (python_example2.py:16);func_g (python_example2.py:11) 62
+func_a (python_example2.py:34);func_b (python_example2.py:31);func_f (python_example2.py:16) 57
+func_a (python_example2.py:34) 115
+func_a (python_example2.py:36);func_f (python_example2.py:14) 85
+func_a (python_example2.py:37);func_k (python_example2.py:5) 117
+func_a (python_example2.py:34);func_b (python_example2.py:31);func_f (python_example2.py:14) 76
+func_a (python_example2.py:36) 62
+func_a (python_example2.py:35) 117
+func_a (python_example2.py:34);func_b (python_example2.py:30) 99
+func_a (python_example2.py:34);func_b (python_example2.py:29) 106
+func_a (python_example2.py:36);func_f (python_example2.py:15) 50
+func_a (python_example2.py:34);func_b (python_example2.py:28);func_c (python_example2.py:24) 83

@@ -18,8 +18,26 @@
 # set default max log size to 1 MiB
 LOGSIZE=${LOGSIZE:-$[1 << 20]}
 
-export MONITOR="$SHARED/monitor"
-mkdir -p "$MONITOR"
+# Use /dev/shm (tmpfs) for all working files to avoid disk I/O
+WORKDIR="/dev/shm/magma_work_$$"
+mkdir -p "$WORKDIR/monitor" "$WORKDIR/log"
+
+export MONITOR="$WORKDIR/monitor"
+# Override canaries.raw path: monitor gets it as CLI arg, target reads env var
+CANARY_FILE="$WORKDIR/canaries.raw"
+export MAGMA_STORAGE="$CANARY_FILE"
+
+# Copy results from /dev/shm to $SHARED on exit
+magma_cleanup() {
+    echo "Copying results to $SHARED..."
+    mkdir -p "$SHARED/monitor" "$SHARED/log"
+    cp -r "$WORKDIR/monitor"/* "$SHARED/monitor/" 2>/dev/null || true
+    cp -r "$WORKDIR/log"/* "$SHARED/log/" 2>/dev/null || true
+    cp "$CANARY_FILE" "$SHARED/canaries.raw" 2>/dev/null || true
+    rm -rf "$WORKDIR"
+    echo "Cleanup complete"
+}
+trap magma_cleanup EXIT INT TERM
 
 # change working directory to somewhere accessible by the fuzzer and target
 cd "$SHARED"
@@ -56,7 +74,7 @@ else
 fi
 
 while true; do
-    "$OUT/monitor" --dump row > "$MONITOR/tmp"
+    "$OUT/monitor" --dump row "$CANARY_FILE" > "$MONITOR/tmp"
     if [ $? -eq 0 ]; then
         mv "$MONITOR/tmp" "$MONITOR/$counter"
     else
@@ -69,10 +87,10 @@ done &
 echo "Campaign launched at $(date '+%F %R')"
 
 timeout $TIMEOUT "$FUZZER/run.sh" | \
-    multilog n2 s$LOGSIZE "$SHARED/log"
+    multilog n2 s$LOGSIZE "$WORKDIR/log"
 
-if [ -f "$SHARED/log/current" ]; then
-    cat "$SHARED/log/current"
+if [ -f "$WORKDIR/log/current" ]; then
+    cat "$WORKDIR/log/current"
 fi
 
 echo "Campaign terminated at $(date '+%F %R')"

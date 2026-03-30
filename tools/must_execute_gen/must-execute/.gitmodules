@@ -1,0 +1,3 @@
+[submodule "strrpy"]
+	path = strrpy
+	url = git@github.com:niMgnoeSeeL/strrpy.git

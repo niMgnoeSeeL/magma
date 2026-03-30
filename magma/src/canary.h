@@ -16,6 +16,7 @@ extern "C" {
 #define MAGMA_OR(a,b) magma_or((a),(b))
 
 extern void magma_log(const char *bug, int condition);
+extern void magma_reset(void);
 
 #ifdef __cplusplus
 }
